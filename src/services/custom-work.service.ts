@@ -1,3 +1,8 @@
+/*
+ * Portions of this file are derived from or heavily informed by Blitzpool by warioishere.
+ * https://github.com/warioishere/blitzpool
+ */
+
 import { Injectable } from '@nestjs/common';
 import { BufferReader } from '../models/sv2/sv2-binary-codec';
 import { Sv2SetCustomMiningJob } from '../models/sv2/sv2-jdp-messages';

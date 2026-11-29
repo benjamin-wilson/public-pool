@@ -1,3 +1,8 @@
+/*
+ * Portions of this file are derived from or heavily informed by Blitzpool by warioishere.
+ * https://github.com/warioishere/blitzpool
+ */
+
 import * as bs58 from 'bs58';
 import * as crypto from 'crypto';
 

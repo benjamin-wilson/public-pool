@@ -1,3 +1,8 @@
+/*
+ * Portions of this file are derived from or heavily informed by Blitzpool by warioishere.
+ * https://github.com/warioishere/blitzpool
+ */
+
 import { SV2_EXTENDED_TOTAL_EXTRANONCE_SIZE_BYTES } from '../stratum.constants';
 
 // -- SV2 Extranonce Manager ------------------------------------------

@@ -1,3 +1,8 @@
+/*
+ * Portions of this file are derived from or heavily informed by Blitzpool by warioishere.
+ * https://github.com/warioishere/blitzpool
+ */
+
 // ── SV2 Frame Encoding / Decoding ───────────────────────────────────
 // Handles 6-byte frame headers, encrypted framing with ChaCha20-Poly1305
 // AEAD chunking, and incremental TCP reassembly.

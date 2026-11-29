@@ -1,3 +1,8 @@
+/*
+ * Portions of this file are derived from or heavily informed by Blitzpool by warioishere.
+ * https://github.com/warioishere/blitzpool
+ */
+
 import { Injectable, OnModuleInit } from '@nestjs/common';
 import * as bitcoinjs from 'bitcoinjs-lib';
 import { Subscription } from 'rxjs';

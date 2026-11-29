@@ -1,3 +1,8 @@
+/*
+ * Portions of this file are derived from or heavily informed by Blitzpool by warioishere.
+ * https://github.com/warioishere/blitzpool
+ */
+
 // ── SipHash-2-4 ────────────────────────────────────────────────────
 // Pure TypeScript implementation of SipHash-2-4 for SV2 JDP short
 // transaction IDs. Produces 8-byte (64-bit) hashes, truncated to

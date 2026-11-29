@@ -1,3 +1,8 @@
+/*
+ * Portions of this file are derived from or heavily informed by Blitzpool by warioishere.
+ * https://github.com/warioishere/blitzpool
+ */
+
 // ── SV2 Noise NX Handshake & Encrypted Transport ────────────────────
 // Implements Noise_NX_Secp256k1+EllSwift_ChaChaPoly_SHA256 for SV2.
 // Server (responder) side: receives Act 1, sends Act 2, then

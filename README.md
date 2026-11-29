@@ -2,6 +2,11 @@
 
 A Nestjs and Typescript Bitcoin stratum mining server.
 
+## Stratum V2 attribution
+
+Public Pool's Stratum V2 implementation includes code adapted from
+[Blitzpool](https://github.com/warioishere/blitzpool) by **warioishere**.
+
 ## Installation
 
 ```bash

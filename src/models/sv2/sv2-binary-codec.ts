@@ -1,3 +1,8 @@
+/*
+ * Portions of this file are derived from or heavily informed by Blitzpool by warioishere.
+ * https://github.com/warioishere/blitzpool
+ */
+
 // ── SV2 Binary Codec ────────────────────────────────────────────────
 // Sequential Buffer reader / accumulator-pattern writer for all SV2
 // data types.  All multi-byte integers are little-endian per spec.

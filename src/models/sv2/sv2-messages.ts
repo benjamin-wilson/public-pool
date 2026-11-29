@@ -1,3 +1,8 @@
+/*
+ * Portions of this file are derived from or heavily informed by Blitzpool by warioishere.
+ * https://github.com/warioishere/blitzpool
+ */
+
 // ── SV2 Mining Protocol Messages ────────────────────────────────────
 // Interfaces + serialize/deserialize for each message needed for
 // standard mining channels.
