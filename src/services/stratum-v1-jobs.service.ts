@@ -2,7 +2,7 @@ import { Injectable } from '@nestjs/common';
 import * as bitcoinjs from 'bitcoinjs-lib';
 import * as merkle from 'merkle-lib';
 import * as merkleProof from 'merkle-lib/proof';
-import { combineLatest, delay, filter, from, interval, map, Observable, shareReplay, startWith, switchMap, tap } from 'rxjs';
+import { catchError, combineLatest, defer, delay, EMPTY, filter, from, interval, map, Observable, retry, shareReplay, startWith, switchMap, tap } from 'rxjs';
 
 import { MiningJob } from '../models/MiningJob';
 import { BitcoinRpcService } from './bitcoin-rpc.service';
@@ -48,7 +48,12 @@ export class StratumV1JobsService {
 
         this.newMiningJob$ = combineLatest([this.bitcoinRpcService.newBlock$, refreshInterval$]).pipe(
             switchMap(([miningInfo, interval]) => {
-                return from(this.bitcoinRpcService.getBlockTemplate(miningInfo.blocks)).pipe(map((blockTemplate) => {
+                // If Core is slow or briefly unavailable, retry a few times and then skip this tick.
+                // An unhandled error here would end the job stream and crash the whole process.
+                return defer(() => from(this.bitcoinRpcService.getBlockTemplate(miningInfo.blocks))).pipe(retry({ count: 3, delay: 5000 }), catchError((err) => {
+                    console.error('getblocktemplate failed, keeping previous work:', err?.message);
+                    return EMPTY;
+                }), map((blockTemplate) => {
                     return {
                         blockTemplate,
                         miningInfo
