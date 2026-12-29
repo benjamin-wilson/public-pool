@@ -145,7 +145,7 @@ export class StratumV1ClientStatistics {
     }
 
     private nearestPowerOfTwo(val): number {
-        if (val === 0) {
+        if (!Number.isFinite(val) || val <= 0) {
             return null;
         }
         if (val < MIN_DIFF) {

@@ -99,6 +99,23 @@ describe('StratumV1ClientStatistics', () => {
         expect(statistics.getSuggestedDifficulty(64)).toBe(512);
     });
 
+    it('should return null for non-finite or non-positive difficulty input', () => {
+        expect((statistics as any).nearestPowerOfTwo(Infinity)).toBeNull();
+        expect((statistics as any).nearestPowerOfTwo(-Infinity)).toBeNull();
+        expect((statistics as any).nearestPowerOfTwo(NaN)).toBeNull();
+        expect((statistics as any).nearestPowerOfTwo(0)).toBeNull();
+        expect((statistics as any).nearestPowerOfTwo(-5)).toBeNull();
+    });
+
+    it('should not overflow the stack when submissions share a timestamp', async () => {
+        jest.setSystemTime(new Date('2026-05-06T12:00:00Z'));
+        for (let i = 0; i < 5; i++) {
+            await statistics.addShares(client, 64);
+        }
+        expect(() => statistics.getSuggestedDifficulty(64)).not.toThrow();
+        expect(statistics.getSuggestedDifficulty(64)).toBeNull();
+    });
+
     it('should decrease difficulty for slow submissions', async () => {
         for (let i = 0; i < 5; i++) {
             jest.setSystemTime(new Date(Date.parse('2026-05-06T12:00:00Z') + (i * 150000)));
